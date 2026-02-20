@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Create Account - Paythor</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(0.25turn, #3f87a6, #ebf8e1, #f69d3c);
+    }
+
+    #registerForm {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 12px;
+      border: 1px solid gray;
+      box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+      border-radius: 10px;
+    }
+
+    input {
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+    }
+
+    #registerMessage {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Create Account</h1>
+  <form id="registerForm">
+    <h3>User Info</h3>
+    <input type="text" id="firstName" placeholder="First Name" required>
+    <input type="text" id="lastName" placeholder="Last Name" required>
+    <input type="text" id="phone" placeholder="Phone (5XXXXXXXXX)" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+
+    <h3>Merchant Info</h3>
+    <input type="text" id="merchantName" placeholder="Merchant Name" required>
+    <input type="text" id="merchantCompany" placeholder="Company Name" required>
+    <input type="email" id="merchantEmail" placeholder="Merchant Email" required>
+    <input type="text" id="merchantPhone" placeholder="Merchant Phone" required>
+    <input type="text" id="merchantWeb" placeholder="Merchant Website">
+    <input type="text" id="merchantCountry" placeholder="Country Code (TR)" maxlength="2" required>
+
+    <button type="submit">Create Account</button>
+    <p id="registerMessage"></p>
+  </form>
+
+  <script src="register.js"></script>
+</body>
+
+</html>

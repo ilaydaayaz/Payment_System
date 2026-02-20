@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Create Payment</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(0.25turn, #3f87a6, #ebf8e1, #f69d3c);
+    }
+
+    #paymentForm {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 12px;
+      border: 1px solid gray;
+      box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+      border-radius: 10px;
+    }
+
+    input,
+    select {
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+    }
+
+    #result {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    textarea {
+      resize: none;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Create Payment</h1>
+  <form id="paymentForm">
+     <h3>Payment Details</h3>
+    <input type="number" id="amount" placeholder="Amount (e.g., 100.00)" required>
+    <input type="text" id="currency" placeholder="Currency (TRY, USD, EUR)" maxlength="3" required>
+
+    <select id="method" required>
+      <option value="creditcard">Credit Card</option>
+      <option value="debitcard">Debit Card</option>
+      <option value="paypal">PayPal</option>
+    </select>
+
+    <input type="text" id="reference" placeholder="Order Reference" required>
+
+    <h3>Payer Details</h3>
+    <input type="text" id="firstName" placeholder="First Name">
+    <input type="text" id="lastName" placeholder="Last Name">
+
+    <input type="email" id="email" placeholder="Email Address">
+    <input type="tel" id="phone" placeholder="Phone (5000000000)">
+
+    <input type="text" id="country" placeholder="Country Code (TR)" maxlength="2">
+    <input type="text" id="address" placeholder="Address Line 1">
+
+    <input type="text" id="city" placeholder="City">
+    <input type="text" id="state" placeholder="State">
+    <input type="text" id="postalCode" placeholder="Postal Code">
+
+    <h3>Product Details</h3>
+    <input type="text" id="product" placeholder="Product Name" required>
+
+    <button type="submit">Create Payment Link</button>
+  </form>
+
+  <div id="result">
+    <h2>Payment Link Created!</h2>
+    <textarea id="paymentLink" rows="4" cols="50" readonly></textarea>
+    <button onclick="copyLink()">Copy Link</button>
+    <button onclick="location.reload()">Create Another</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <script src="payment.js"></script>
+</body>
+
+</html>
